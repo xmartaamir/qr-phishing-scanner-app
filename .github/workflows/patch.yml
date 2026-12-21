@@ -1,0 +1,30 @@
+name: Patch Earth texture
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix NPOT WebGL texture and bump cache
+        run: |
+          set -e
+          sed -i 's/gl\.REPEAT/gl.CLAMP_TO_EDGE/g' static/app.js
+          sed -i 's/gl\.LINEAR_MIPMAP_LINEAR/gl.LINEAR/g' static/app.js
+          sed -i '/generateMipmap/d' static/app.js
+          sed -i 's/v=2/v=3/g' index.html sw.js
+          sed -i 's/qr-phishing-scanner-v2/qr-phishing-scanner-v3/g' sw.js
+          grep -n "texParameteri" static/app.js
+          grep -n "v=3" index.html sw.js
+          rm -f .github/workflows/patch.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Fix Earth texture on mobile WebGL"
+          git push
