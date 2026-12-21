@@ -966,8 +966,10 @@ $("demoScam").addEventListener("click", () => {
   const demo = "http://paypal-secure-login.qr-link.tk/verify";
   $("url").value = demo; runScan(demo);
 });
-$("proBtn").addEventListener("click", () =>
-  toast("Pro is locked in this free app. Message me on LinkedIn to activate it — no fake checkout here."));
+document.querySelectorAll(".proBtn").forEach(b => b.addEventListener("click", () =>
+  toast("Subscription is locked in this free app. Message me on LinkedIn to activate a plan — no fake checkout here.")));
+document.querySelectorAll(".pg-card").forEach(c => c.addEventListener("click", () =>
+  toast(c.dataset.pro + " is a Pro Guard subscription feature. Message me on LinkedIn to activate it.")));
 
 /* ================= PWA INSTALL + OFFLINE ================= */
 let deferredInstall = null;

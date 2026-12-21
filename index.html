@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="static/style.css?v=3">
+<link rel="stylesheet" href="static/style.css?v=4">
 </head>
 <body>
 <main class="phone">
@@ -147,14 +147,44 @@
       <button id="clearHistory" class="ghost small">Clear history</button>
     </section>
 
+    <section class="proguard" id="proGuard">
+      <h2>PRO GUARD <span>subscription</span></h2>
+      <p class="pg-sub">Five protections every phone needs — locked until a plan is active.</p>
+      <div class="pg-grid">
+        <button class="pg-card" data-pro="Auto Protection">
+          <b>Auto Protection</b><span>Every QR and link is checked automatically before it opens.</span>
+          <em>🔒 Subscription</em></button>
+        <button class="pg-card" data-pro="Family Protection">
+          <b>Family Protection</b><span>A dangerous QR on a family phone sends you an alert.</span>
+          <em>🔒 Subscription</em></button>
+        <button class="pg-card" data-pro="Scan History and PDF Report">
+          <b>Scan History + PDF</b><span>Full check history on every device, with a shareable PDF report.</span>
+          <em>🔒 Subscription</em></button>
+        <button class="pg-card" data-pro="Bulk Scan">
+          <b>Bulk Scan</b><span>Check many QR codes and links in one go — for shops and teams.</span>
+          <em>🔒 Subscription</em></button>
+        <button class="pg-card wide" data-pro="Fake Website Alerts">
+          <b>Fake Website Alerts</b><span>Instant warning when a QR leads to a fake bank or payment page.</span>
+          <em>🔒 Subscription</em></button>
+      </div>
+    </section>
+
     <section class="tiers">
       <div class="tier">
         <h3>FREE</h3><p>Camera scan, photo upload, paste link, trust score and red flags.</p>
         <strong>Active now</strong>
       </div>
       <div class="tier pro">
-        <h3>PRO</h3><p>Automatic scanner, alerts, bulk checks and branded PDF reports.</p>
-        <button id="proBtn" class="ghost small">Locked — ask to activate</button>
+        <h3>BASIC</h3><p>Auto Protection + Fake Website Alerts.</p>
+        <button class="ghost small proBtn">Locked — ask to activate</button>
+      </div>
+      <div class="tier pro">
+        <h3>STANDARD</h3><p>Basic + Family Protection.</p>
+        <button class="ghost small proBtn">Locked — ask to activate</button>
+      </div>
+      <div class="tier pro">
+        <h3>PREMIUM</h3><p>All five Pro Guard protections, including Bulk Scan and PDF reports.</p>
+        <button id="proBtn" class="ghost small proBtn">Locked — ask to activate</button>
       </div>
     </section>
     <p class="honest">Honest limit: this checks the link itself for phishing patterns on your device.
@@ -164,6 +194,6 @@
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script src="static/jsqr.js"></script>
-<script src="static/app.js?v=3"></script>
+<script src="static/app.js?v=4"></script>
 </body>
 </html>

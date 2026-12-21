@@ -144,3 +144,17 @@ body{background:#01060f;color:var(--ink);font-family:system-ui,-apple-system,"Se
   padding:12px 20px;font-size:14px;transition:transform .35s;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 @media (max-width:380px){.results{grid-template-columns:1fr 1.05fr}.ring{width:100px;height:100px}}
+.proguard{margin-top:26px}
+.proguard h2{font-size:16px;letter-spacing:.18em;color:var(--gold2);text-align:center}
+.proguard h2 span{display:block;font-size:11px;letter-spacing:.3em;color:var(--mut);margin-top:4px;text-transform:uppercase}
+.pg-sub{text-align:center;color:var(--mut);font-size:13px;margin:10px 0 14px;line-height:1.5}
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pg-card{text-align:left;cursor:pointer;color:var(--ink);border-radius:18px;padding:16px 14px;
+  border:1px solid rgba(217,180,92,.55);
+  background:linear-gradient(180deg,rgba(46,34,8,.55),rgba(3,16,31,.94));
+  box-shadow:inset 0 1px 0 rgba(255,233,173,.18)}
+.pg-card.wide{grid-column:1/-1}
+.pg-card b{display:block;font-size:15px;color:#ffe9ad;margin-bottom:7px}
+.pg-card span{display:block;color:var(--mut);font-size:12.5px;line-height:1.55;margin-bottom:11px}
+.pg-card em{font-style:normal;color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.06em}
+.pg-card:active{transform:scale(.985)}
