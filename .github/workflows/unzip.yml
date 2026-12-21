@@ -1,0 +1,44 @@
+name: Unzip v3 deploy
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract v3 app files
+        run: |
+          set -e
+          ZIP=$(ls *.zip | head -n 1)
+          echo "Zip: $ZIP"
+          mkdir -p /tmp/extract
+          unzip -o "$ZIP" -d /tmp/extract
+          find /tmp/extract -maxdepth 4 -type f | head -n 200
+          SRC=/tmp/extract
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find /tmp/extract -name index.html | head -n 1)
+            if [ -n "$FOUND" ]; then SRC=$(dirname "$FOUND"); fi
+          fi
+          echo "Source: $SRC"
+          cp -a "$SRC"/. ./
+          rm -f "$ZIP"
+          sed -i 's/gl\.REPEAT/gl.CLAMP_TO_EDGE/g' static/app.js
+          sed -i 's/gl\.LINEAR_MIPMAP_LINEAR/gl.LINEAR/g' static/app.js
+          sed -i '/generateMipmap/d' static/app.js
+          sed -i -E 's/v=[0-9]+/v=4/g' index.html sw.js
+          sed -i -E 's/qr-phishing-scanner-v[0-9]+/qr-phishing-scanner-v4/g' sw.js
+          grep -rn "Pro Guard" index.html static/app.js static/style.css || echo "Pro Guard not found in text files"
+          grep -n "texParameteri" static/app.js
+          grep -n "v=4" index.html sw.js || true
+          rm -f .github/workflows/unzip.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Update QR Phishing Scanner to v3 Pro Guard" || echo "Nothing to commit"
+          git push
