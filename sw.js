@@ -1,6 +1,6 @@
-const CACHE = "qr-phishing-scanner-v2";
+const CACHE = "qr-phishing-scanner-v3";
 const ASSETS = ["./", "index.html", "manifest.webmanifest",
-  "static/style.css?v=2", "static/app.js?v=2", "static/jsqr.js",
+  "static/style.css?v=3", "static/app.js?v=3", "static/jsqr.js",
   "static/earth-day.jpg", "static/earth-night.jpg", "static/earth-clouds.jpg",
   "static/icon-192.png", "static/icon-512.png", "static/icon-maskable-512.png"];
 self.addEventListener("install", e => {
