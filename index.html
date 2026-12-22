@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="static/style.css?v=4">
+<link rel="stylesheet" href="static/style.css?v=5">
 </head>
 <body>
 <main class="phone">
@@ -149,23 +149,23 @@
 
     <section class="proguard" id="proGuard">
       <h2>PRO GUARD <span>subscription</span></h2>
-      <p class="pg-sub">Five protections every phone needs — locked until a plan is active.</p>
+      <p class="pg-sub">Five protections every phone needs — coming soon through Google Play. Free scanning stays free.</p>
       <div class="pg-grid">
         <button class="pg-card" data-pro="Auto Protection">
           <b>Auto Protection</b><span>Every QR and link is checked automatically before it opens.</span>
-          <em>🔒 Subscription</em></button>
+          <em>🔒 Coming soon</em></button>
         <button class="pg-card" data-pro="Family Protection">
           <b>Family Protection</b><span>A dangerous QR on a family phone sends you an alert.</span>
-          <em>🔒 Subscription</em></button>
+          <em>🔒 Coming soon</em></button>
         <button class="pg-card" data-pro="Scan History and PDF Report">
           <b>Scan History + PDF</b><span>Full check history on every device, with a shareable PDF report.</span>
-          <em>🔒 Subscription</em></button>
+          <em>🔒 Coming soon</em></button>
         <button class="pg-card" data-pro="Bulk Scan">
           <b>Bulk Scan</b><span>Check many QR codes and links in one go — for shops and teams.</span>
-          <em>🔒 Subscription</em></button>
+          <em>🔒 Coming soon</em></button>
         <button class="pg-card wide" data-pro="Fake Website Alerts">
           <b>Fake Website Alerts</b><span>Instant warning when a QR leads to a fake bank or payment page.</span>
-          <em>🔒 Subscription</em></button>
+          <em>🔒 Coming soon</em></button>
       </div>
     </section>
 
@@ -176,15 +176,15 @@
       </div>
       <div class="tier pro">
         <h3>BASIC</h3><p>Auto Protection + Fake Website Alerts.</p>
-        <button class="ghost small proBtn">Locked — ask to activate</button>
+        <button class="ghost small proBtn">Coming soon</button>
       </div>
       <div class="tier pro">
         <h3>STANDARD</h3><p>Basic + Family Protection.</p>
-        <button class="ghost small proBtn">Locked — ask to activate</button>
+        <button class="ghost small proBtn">Coming soon</button>
       </div>
       <div class="tier pro">
         <h3>PREMIUM</h3><p>All five Pro Guard protections, including Bulk Scan and PDF reports.</p>
-        <button id="proBtn" class="ghost small proBtn">Locked — ask to activate</button>
+        <button id="proBtn" class="ghost small proBtn">Coming soon</button>
       </div>
     </section>
     <p class="honest">Honest limit: this checks the link itself for phishing patterns on your device.
@@ -194,6 +194,83 @@
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script src="static/jsqr.js"></script>
-<script src="static/app.js?v=4"></script>
+<script src="static/app.js?v=5"></script>
+
+<style>
+.topbar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(720px,100%);height:64px;z-index:60;display:flex;align-items:center;gap:14px;padding:0 18px;background:rgba(2,11,24,.92);border-bottom:1px solid rgba(201,162,75,.45);color:#f6e2a8;font-family:Georgia,serif;font-weight:bold;letter-spacing:1px}
+.topbar button{background:none;border:0;color:#e8c877;font-size:26px}.topbar .sp{flex:1}.avatar{width:38px;height:38px;border-radius:50%;border:1px solid #c9a24b;display:grid;place-items:center}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(720px,100%);height:78px;z-index:60;display:flex;background:rgba(3,16,32,.96);border-top:1px solid rgba(201,162,75,.45)}
+.bottomnav button{flex:1;background:none;border:0;color:#9db4c8;font-size:15px}.bottomnav b{display:block;font-size:24px}.bottomnav .on{color:#f6e2a8}
+/* Facebook/Material sidebar: slides from LEFT edge only, 76% width
+   (max 560px in this 720px recording shell = ~280dp on a 360dp phone),
+   never centre. Quick 250ms settle, dimmed scrim visible on right. */
+.scrim{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:min(720px,100%);z-index:79;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 360px));width:min(76vw,320px);z-index:80;background:linear-gradient(160deg,#071d33,#020b18);border-right:1px solid #c9a24b;box-shadow:18px 0 44px rgba(0,0,0,.55);transform:translateX(-105%);transition:transform .25s cubic-bezier(.2,.8,.25,1);padding:86px 30px 40px;color:#eaf4ff;font-family:system-ui;overflow-y:auto}
+.drawer.open{transform:translateX(0)}.drawer h2{font-family:Georgia,serif;color:#f6e2a8;letter-spacing:2px;font-size:27px;margin:0}.drawer .item{padding:15px 4px;border-bottom:1px solid rgba(201,162,75,.22);font-size:19px;cursor:pointer}.drawer small{color:#9db4c8;display:block;margin-top:5px;line-height:1.45;font-size:14px}.drawer .sub{color:#e8c877;letter-spacing:2px;font-size:13px;margin-top:24px;font-weight:700}
+.screen{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:min(720px,100%);z-index:70;background:radial-gradient(circle at 50% 0,#0a2a47,#020b18 62%);color:#eaf4ff;padding:96px 42px 110px;font-family:system-ui;overflow:auto}
+.screen h2{font-family:Georgia,serif;color:#f6e2a8;font-size:38px}.screen p{color:#b9cbdd;font-size:19px;line-height:1.5}.lang{padding:19px 22px;margin:12px 0;border:1px solid rgba(201,162,75,.4);border-radius:18px;font-size:21px;background:rgba(10,42,71,.55)}.lang.sel{border-color:#e8c877;background:rgba(201,162,75,.18)}
+.cta{width:100%;padding:19px;border:0;border-radius:17px;background:#c9a24b;color:#1a1206;font-weight:900;letter-spacing:2px;font-size:17px;margin-top:18px}.ghost2{width:100%;padding:17px;border-radius:17px;background:transparent;border:1px solid rgba(201,162,75,.6);color:#f6e2a8;font-size:17px;margin-top:12px}
+.field{width:100%;box-sizing:border-box;padding:18px;margin:10px 0;border-radius:15px;border:1px solid rgba(201,162,75,.5);background:rgba(3,16,32,.8);color:#fff;font-size:18px}
+.card2{border:1px solid rgba(201,162,75,.4);border-radius:20px;padding:22px;margin:16px 0;background:rgba(10,42,71,.5)}.card2 b{color:#f6e2a8;font-size:21px}
+body{padding-top:64px;padding-bottom:90px}.hidden{display:none!important}
+</style>
+<div id="splash" style="position:fixed;inset:0;left:50%;transform:translateX(-50%);width:min(720px,100%);z-index:90;background:#020b18;display:grid;place-items:center;text-align:center;color:#f6e2a8;font-family:Georgia,serif"><div><div style="font-size:74px">🛡</div><h1 style="letter-spacing:3px">QR PHISHING<br>SCANNER</h1><p style="color:#9db4c8;letter-spacing:3px">ENTERPRISE SECURITY</p><p style="color:#e8c877;font-style:italic">Check before you scan</p></div></div>
+<script>setTimeout(()=>{document.getElementById('splash').style.display='none'},2400)</script>
+<div class="topbar"><button id="burger">☰</button><span>QR PHISHING SCANNER</span><span class="sp"></span><span class="avatar">👤</span></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Sidebar">
+<div style="display:flex;align-items:center;gap:14px"><span style="font-size:38px">🛡</span><div><h2>QR PHISHING SCANNER</h2><p style="color:#9db4c8;margin:4px 0 0" id="drawerAccount">Guest session</p></div></div>
+<div class="sub">SUBSCRIPTIONS</div><div class="item" id="drawerPro">🛡&nbsp; <b>PRO GUARD — Coming soon</b><small>Auto Protection · Family Protection · Scan History + PDF · Bulk Scan · Fake Website Alerts</small></div>
+<div class="sub">APP SETTINGS</div><div class="item" id="drawerSettings">⚙&nbsp; Settings</div><div class="item" id="drawerLanguage">🌐&nbsp; <span id="drawerLanguageLabel">Language</span><small>English · اردو · हिन्दी · ਪੰਜਾਬੀ · বাংলা · 中文 · Español</small></div>
+<div class="sub">ACCOUNT MANAGEMENT</div><div class="item" id="drawerLogin">👤&nbsp; Log in / Guest</div><div class="item" id="drawerDelete">🗑&nbsp; Delete account &amp; data<small>Removes local account and scan history from this phone.</small></div><p style="color:#7f96ab;margin-top:30px">Enterprise Security</p></aside>
+<section class="screen" id="langScreen"><h2>Choose your language</h2><p>India, Pakistan, Bangladesh, China, the UK and the US — the scanner speaks your language.</p>
+<div class="lang sel" data-lang="English">English ✓</div><div class="lang" data-lang="Urdu">اردو</div><div class="lang" data-lang="Hindi">हिन्दी</div><div class="lang" data-lang="Punjabi">ਪੰਜਾਬੀ</div><div class="lang" data-lang="Bengali">বাংলা</div><div class="lang" data-lang="Chinese">中文</div><div class="lang" data-lang="Spanish">Español</div><div class="lang" data-lang="System">System default</div>
+<button class="cta" id="langContinue">CONTINUE</button></section>
+<section class="screen hidden" id="loginScreen"><h2>Welcome back</h2><p>Log in for your Pro Guard plan and family alerts. Scanning always works without an account.</p>
+<input class="field" id="loginName" placeholder="Full name" autocomplete="name"><input class="field" id="loginEmail" placeholder="Email" autocomplete="email"><input class="field" id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+<button class="cta" id="loginBtn">LOG IN</button><button class="ghost2" id="guestBtn">Continue as guest</button>
+<p style="font-size:15px;text-align:center">Pro Guard subscriptions are coming soon through Google Play.</p></section>
+<section class="screen hidden" id="settingsScreen" style="z-index:55"><h2>Settings</h2>
+<div class="card2"><b>Account</b><p id="settingsAccount">Guest session</p></div>
+<div class="card2" id="settingsLanguageCard" style="cursor:pointer"><b id="settingsLanguageLabel">Language</b><p>English · اردو · हिन्दी · ਪੰਜਾਬੀ · বাংলা · 中文 · Español</p></div>
+<div class="card2"><b>Fake website alerts</b><p>Warn before a QR opens a fake bank or payment page.</p></div>
+<div class="card2"><b>Privacy &amp; your data</b><p>Camera images stay on this device. History stays on this phone. Privacy policy and delete account &amp; data are here.</p><p><a href="privacy.html" style="color:#e8c877">Privacy Policy</a></p><button class="ghost2" id="settingsDelete">Delete account &amp; data</button></div>
+<div class="card2"><b>About</b><p>Version 1.2.0 · Enterprise Security</p></div></section>
+<nav class="bottomnav"><button class="on" id="navScan"><b>◎</b>Scan</button><button id="navHistory"><b>☰</b>History</button><button id="navPro"><b>🛡</b>Pro Guard</button><button id="navSettings"><b>⚙</b>Settings</button></nav>
+<script>
+const scrimEl=document.getElementById('scrim');
+function setDrawer(open){drawer.classList.toggle('open',open);scrimEl.classList.toggle('open',open)}
+burger.onclick=()=>setDrawer(!drawer.classList.contains('open'));
+scrimEl.onclick=()=>setDrawer(false);
+let touchX=null;
+drawer.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX},{passive:true});
+drawer.addEventListener('touchend',e=>{if(touchX!==null&&e.changedTouches[0].clientX<touchX-60)setDrawer(false);touchX=null},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
+const LANG_LABELS={English:'Language',Chinese:'Language / 语言',Urdu:'Language / زبان',Hindi:'Language / भाषा',Punjabi:'Language / ਭਾਸ਼ਾ',Bengali:'Language / ভাষা',Spanish:'Language / Idioma'};
+function setLanguageLabel(name){const t=LANG_LABELS[name]||'Language';document.getElementById('drawerLanguageLabel').textContent=t;document.getElementById('settingsLanguageLabel').textContent=t}
+window.setLanguageLabel=setLanguageLabel;window.setDrawer=setDrawer;
+drawerPro.onclick=()=>{setDrawer(false);settingsScreen.classList.add('hidden');proGuard.scrollIntoView({behavior:'smooth'})};
+drawerSettings.onclick=()=>{setDrawer(false);settingsScreen.classList.remove('hidden')};
+drawerLanguage.onclick=()=>{setDrawer(false);langScreen.classList.remove('hidden')};
+drawerLogin.onclick=()=>{setDrawer(false);loginScreen.classList.remove('hidden')};
+function deleteData(){localStorage.removeItem('qrAccount');localStorage.removeItem('qr-history');localStorage.removeItem('qrLang');const h=document.getElementById('historyBox');if(h)h.hidden=true;setAccountLabel();const t=document.getElementById('toast');t.textContent='Account and local data deleted from this device.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+drawerDelete.onclick=()=>{setDrawer(false);settingsScreen.classList.remove('hidden')};
+document.getElementById('settingsDelete').onclick=deleteData;
+document.getElementById('settingsLanguageCard').onclick=()=>{settingsScreen.classList.add('hidden');langScreen.classList.remove('hidden')};
+let chosenLang='English';
+document.querySelectorAll('.lang').forEach(el=>el.onclick=()=>{document.querySelectorAll('.lang').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');chosenLang=el.dataset.lang||'English';setLanguageLabel(chosenLang==='System'?'English':chosenLang)});
+langContinue.onclick=()=>{try{localStorage.setItem('qrLang',chosenLang)}catch(e){} langScreen.classList.add('hidden');loginScreen.classList.remove('hidden')};
+function setAccountLabel(){let a=null;try{a=JSON.parse(localStorage.getItem('qrAccount')||'null')}catch(e){} const label=a&&a.name?a.name+' · '+(a.email||''):'Guest session';document.getElementById('drawerAccount').textContent=label;document.getElementById('settingsAccount').textContent=label}
+guestBtn.onclick=()=>{loginScreen.classList.add('hidden');setAccountLabel()};
+loginBtn.onclick=()=>{const name=document.getElementById('loginName').value.trim(),email=document.getElementById('loginEmail').value.trim();if(name||email){try{localStorage.setItem('qrAccount',JSON.stringify({name,email}))}catch(e){}} loginScreen.classList.add('hidden');setAccountLabel()};
+setAccountLabel();
+function setNav(id){document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('on',b.id===id))}
+navSettings.onclick=()=>{settingsScreen.classList.remove('hidden');setNav('navSettings')};
+navScan.onclick=()=>{settingsScreen.classList.add('hidden');setNav('navScan');scrollTo({top:0,behavior:'smooth'})};
+navPro.onclick=()=>{settingsScreen.classList.add('hidden');setNav('navPro');proGuard.scrollIntoView({behavior:'smooth'})};
+navHistory.onclick=()=>{settingsScreen.classList.add('hidden');setNav('navHistory');const h=document.getElementById('historyBox');(h&&!h.hidden?h:document.querySelector('.results')).scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('.pg-card,.proBtn').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent='Coming soon through Google Play. No purchase is available in this version.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}));
+</script>
 </body>
 </html>
